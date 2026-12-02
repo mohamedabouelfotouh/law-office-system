@@ -3,70 +3,238 @@
   box-sizing: border-box;
   padding: 0;
   margin: 0;
+
   ul {
     list-style: none;
   }
+
   a {
     color: var(--bg-card);
     text-decoration: none;
   }
 }
+
 :root {
-  --bg-main: #f8fafc;        /* خلفية الصفحة الفاتحة */
-  --bg-card: #ffffff;        /* خلفية الكروت والفورم */
-  --primary: #1e293b;        /* كحلي داكن للعناوين والـ Navbar */
-  --accent: #b45309;         /* ذهبي/برونزي للأزرار الأساسية والتمييز */
-  --accent-hover: #92400e;   /* درجة أغمق عند التمرير بالماوس */
-  --text-main: #0f172a;      /* لون النصوص الأساسية */
-  --text-muted: #64748b;     /* النصوص الفرعية والـ Placeholders */
-  --border: #e2e8f0;         /* حدود حقول الإدخال */
-  --success: #15803d;        /* رسائل النجاح (201) */
-  --error: #b91c1c;          /* رسائل الخطأ (409 / 400) */
+  --bg-main: #f8fafc;
+  /* خلفية الصفحة الفاتحة */
+  --bg-card: #ffffff;
+  /* خلفية الكروت والفورم */
+  --primary: #1e293b;
+  /* كحلي داكن للعناوين والـ Navbar */
+  --accent: #b45309;
+  /* ذهبي/برونزي للأزرار الأساسية والتمييز */
+  --accent-hover: #92400e;
+  /* درجة أغمق عند التمرير بالماوس */
+  --text-main: #f8fafc;
+  /* لون النصوص الأساسية */
+  --text-muted: #64748b;
+  /* النصوص الفرعية والـ Placeholders */
+  --border: #e2e8f0;
+  /* حدود حقول الإدخال */
+  --success: #15803d;
+  /* رسائل النجاح (201) */
+  --error: #b91c1c;
+  /* رسائل الخطأ (409 / 400) */
   --master-radius: 10px;
   --master-transition: 0.3s;
 }
+
 /* End  master Rules */
 .master {
   width: 100%;
   min-height: 100vh;
-  background-color: var(--bg-main);
+  background-color: var(--bg-card);
   position: relative;
+
   header {
-    width: 100%;
-    height: 80px;
-    background-color: var(--primary);
-  }
-  .navbar {
     position: fixed;
+    top: 0;
     left: 0;
-    top: 90px;
-    height: calc(100% - 90px);
-    width: 250px;
+    padding: 10px 16px;
     background-color: var(--primary);
-    padding: 10px 5px;
-    text-align: center;   
-    border-top-right-radius: var(--master-radius);
+    width: 100%;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--text-main);
+    box-shadow: 1px 1px 1px 0.5px var(--text-muted);
+    z-index: 100;
+
+    .menu-btn {
+      display: none;
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 6px 10px;
+    }
+
+    .overlay {
+      display: none;
+    }
+
+    i.icons {
+      font-size: 25px;
+      display: block;
+      margin-right: auto;
+    }
+
     ul {
-      width: 100%;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 15px;
-      padding: 10px;
+      gap: 10px;
+      width: auto;
+      height: 100%;
+
       li {
-        width: 100%;
-        height: 35px;
-        border-radius: var(--master-radius);
+        cursor: pointer;
+        background-color: #44444465;
+        padding: 6px 8px;
+        border-radius: 5px;
+        font-weight: bold;
+        box-shadow: -0.5px 0.2px 0.5px 1px var(--border);
         transition: var(--master-transition);
+        margin-right: 10px;
+
+
         &:hover {
-          background-color: #e2e8f060;
-        }
-        a {
-          display: block;
-          width: 100%;
-          padding: 9px 16px;
+          background-color: var(--bg-card);
+          color: #000;
         }
       }
     }
+  }
+
+  .content {
+    width: 100%;
+    min-height: calc(100vh - 85px);
+    background-color: inherit;
+    margin-top: 85px;
+    display: flex;
+    gap: 10px;
+
+    .navbar {
+      width: 250px;
+      background-color: var(--primary);
+      padding: 10px 5px;
+      color: var(--text-main);
+      box-shadow: 1px 1px 1px 0.5px var(--text-muted);
+      text-align: center;
+
+      ul {
+        width: 100%;
+
+        li {
+          margin-bottom: 10px;
+
+          a {
+            display: block;
+            width: 100%;
+            padding: 10px 12px;
+            background-color: #44444465;
+            transition: var(--master-transition);
+            border-radius: 5px;
+            font-weight: bold;
+
+            &:hover {
+              background-color: var(--bg-card);
+              color: #000;
+            }
+          }
+        }
+      }
+    }
+
+    .cont {
+      flex: 1;
+      background-color: var(--primary);
+      min-width: 0;
+      padding: 5px;
+      color: var(--text-main);
+      box-shadow: 1px 1px 1px 0.5px var(--text-muted);
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .master header {
+    height: 65px;
+    padding: 8px 12px;
+    box-shadow: none;
+  }
+
+  .master header h1 {
+    font-size: 1.2rem;
+  }
+
+  .master header ul {
+    gap: 8px;
+  }
+
+  .master header ul li {
+    padding: 4px 6px;
+    font-size: 0.85rem;
+  }
+
+  /* إظهار الزرار */
+  .master header .menu-btn {
+    display: block;
+
+  }
+
+  .master .content {
+    margin-top: 65px;
+    min-height: calc(100vh - 65px);
+    gap: 0;
+  }
+
+  .master .content .cont {
+    box-shadow: none;
+    border-top: 1px solid var(--border);
+  }
+
+  /* النافبار بقى درج بيطلع من الشمال */
+  .master .content .navbar {
+    position: fixed;
+    top: 65px;
+    left: 0;
+    height: calc(100% - 65px);
+    width: 250px;
+    z-index: 90;
+    transform: translateX(-100%);
+    transition: transform var(--master-transition);
+    overflow-y: auto;
+  }
+
+  .master .content .navbar.open {
+    transform: translateX(0);
+  }
+
+  /* الطبقة الغامقة */
+  .overlay {
+    display: block;
+    position: fixed;
+    top: 65px;
+    left: 0;
+    width: 100%;
+    height: calc(100% - 65px);
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--master-transition);
+    z-index: 80;
+  }
+
+
+  .overlay.show {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* يمنع الصفحة من التحرك عند الضغط على الزار */
+  body.no-scroll {
+    overflow: hidden;
   }
 }

@@ -1,26 +1,47 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>law-office-system</title>
-
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="stylesheet" href="style/style.css">
 </head>
+
 <body>
   <div class="master">
-    <header></header>
-    <div class="navbar">
+    <header>
+
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="navbar">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <i class="fa-solid fa-scale-balanced icons" style="color: rgb(236, 106, 106);"></i>
       <ul>
-        <li><a href="index.html" >HOME</a></li>
-        <li><a href="./pages/addClient/client.html" >Add Client</a></li>
+        <li>Sign In</li>
+        <li class="active">Get Started</li>
       </ul>
+    </header>
+
+    <div class="overlay" id="overlay"></div>
+
+    <div class="content">
+      <div class="navbar" id="navbar">
+        <ul>
+          <li><a href="index.html">HOME</a></li>
+          <li><a href="./pages/addClient/client.html">Add Client</a></li>
+        </ul>
+      </div>
+      <div class="cont">
+        <span>body</span>
+      </div>
     </div>
-    <div class="body">
-      Home
-    </div>
+
   </div>
 
   <script src="js/main.js"></script>
 </body>
+
 </html>

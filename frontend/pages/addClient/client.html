@@ -1,24 +1,58 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="../../style/style.css">
-  <title>Document</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="style.css">
+  <title>Add Client</title>
 </head>
+
 <body>
   <div class="master">
-    <header></header>
-    <div class="navbar">
+    <header>
+
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="navbar">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <i class="fa-solid fa-scale-balanced icons" style="color: rgb(236, 106, 106);"></i>
       <ul>
-        <li><a href="../../index.html" >HOME</a></li>
-        <li><a href="client.html" >Add Client</a></li>
+        <li>Sign In</li>
+        <li class="active">Get Started</li>
       </ul>
-    </div>
-    <div class="body">
-      client
+    </header>
+
+    <div class="overlay" id="overlay"></div>
+
+    <div class="content">
+      <div class="navbar" id="navbar">
+        <ul>
+          <li><a href="../../index.html">HOME</a></li>
+          <li><a href="client.html">Add Client</a></li>
+        </ul>
+      </div>
+      <div class="cont">
+        <form action="" method="post">
+          <label for="inputName">Name</label>
+          <input type="text" name="name" id="inputName">
+          <label for="phoneNumber">Phone Number</label>
+          <input type="text" name="phone" id="phoneNumber">
+          <label for="address">address</label>
+          <input type="text" name="" id="address">
+          <label for="address">nationalId</label>
+          <input type="text" name="" id="nationalId">
+          <button type="submit" id="submitBtn">Save client</button>
+        </form>
+      </div>
     </div>
   </div>
 
+  <script src="script.js"></script>
+  <script src="../../js/main.js"></script>
 </body>
+
 </html>
