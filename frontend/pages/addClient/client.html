@@ -7,12 +7,15 @@
   <link rel="stylesheet" href="../../style/style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
     crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <title>Add Client</title>
 </head>
 
 <body>
   <div class="master">
+
     <header>
 
       <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="navbar">
@@ -35,24 +38,45 @@
           <li><a href="client.html">Add Client</a></li>
         </ul>
       </div>
+
       <div class="cont">
         <form action="" method="post">
-          <label for="inputName">Name</label>
-          <input type="text" name="name" id="inputName">
-          <label for="phoneNumber">Phone Number</label>
-          <input type="text" name="phone" id="phoneNumber">
-          <label for="address">address</label>
-          <input type="text" name="" id="address">
-          <label for="address">nationalId</label>
-          <input type="text" name="" id="nationalId">
-          <button type="submit" id="submitBtn">Save client</button>
+
+          <div class="input-name-container">
+            <input type="text" required name="name" minlength="2" maxlength="50" id="inputName" placeholder="Full Name">
+            <span class="error-msg"></span>
+          </div>
+
+          <div>
+            <input type="text" name="phone" id="phoneNumber" placeholder="Phone Number">
+            <span class="error-msg">error</span>
+          </div>
+
+          <div>
+            <input type="text" name="" id="address" placeholder="Address">
+            <span class="error-msg"></span>
+          </div>
+
+          <div>
+            <input type="text" name="" id="nationalId" placeholder="National Id">
+            <span class="error-msg"></span>
+          </div>
+
+          <div class="save-container">
+            <button type="submit" id="submitBtn">Save client</button>
+          </div>
         </form>
       </div>
     </div>
+
+
+    <footer>
+
+    </footer>
   </div>
 
-  <script src="script.js"></script>
   <script src="../../js/main.js"></script>
+  <script src="script.js"></script>
 </body>
 
 </html>
