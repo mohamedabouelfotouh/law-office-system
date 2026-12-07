@@ -40,25 +40,30 @@
       </div>
 
       <div class="cont">
-        <form action="" method="post">
-
-          <div class="input-name-container">
-            <input type="text" required name="name" minlength="2" maxlength="50" id="inputName" placeholder="Full Name">
+        <form id="clientForm" action="" method="post" novalidate>
+          <div class="form-field input-name-container">
+            <label for="inputName">Full Name</label>
+            <input type="text" name="full-name" id="inputName" placeholder="F_N">
             <span class="error-msg"></span>
           </div>
 
-          <div>
-            <input type="text" name="phone" id="phoneNumber" placeholder="Phone Number">
-            <span class="error-msg">error</span>
-          </div>
-
-          <div>
-            <input type="text" name="" id="address" placeholder="Address">
+          <div class="form-field">
+            <label for="phoneNumber">Phone Number</label>
+            <input type="text" name="phone" id="phoneNumber" inputmode="numeric" maxlength="11"
+              placeholder="000_0000_0000">
             <span class="error-msg"></span>
           </div>
 
-          <div>
-            <input type="text" name="" id="nationalId" placeholder="National Id">
+          <div class="form-field">
+            <label for="address">Address</label>
+            <input type="text" name="address" id="address" placeholder="📍 Address">
+            <span class="error-msg"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="nationalId">National ID</label>
+            <input type="text" name="national_id" id="nationalId" inputmode="numeric" maxlength="14"
+              placeholder="EX: 29901011234567">
             <span class="error-msg"></span>
           </div>
 
