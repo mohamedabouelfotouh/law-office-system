@@ -5,6 +5,7 @@
         padding: 50px 10px;
 
         form {
+            position: relative;
             width: 90%;
             max-width: 750px;
             display: grid;
@@ -12,10 +13,11 @@
 
             background-color: #ffffff54;
             height: fit-content;
-            padding: 25px;
+            padding: 20px 30px;
             border-radius: 10px;
             box-shadow: 0 0 1px 0.5px #eee;
             gap: 15px;
+            margin-top: 23px;
 
             >div {
                 width: calc(100% - 10px);
@@ -85,6 +87,38 @@
                     }
                 }
             }
+
+            .mongoError {
+                position: absolute;
+                width: 84%;
+                text-align: center;
+                height: fit-content;
+                padding: 5px;
+                background-color: #e60d0d77;
+                top: -40px;
+                left: 50%;
+                transform: translateX(-50%);
+                border-radius: var(--master-radius);
+                font-weight: bold;
+                display: none;
+
+                @media(max-width: 768px) {
+                    padding: 2px;
+                }
+
+                i {
+                    margin-right: 12px;
+
+                    @media(max-width: 768px) {
+                        margin-right: 0;
+                    }
+                }
+            }
+
+            .mongoError.viwe {
+                display: block;
+            }
+
         }
     }
 }

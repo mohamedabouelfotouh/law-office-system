@@ -37,7 +37,9 @@ app.post("/api/clients", async (req, res) => {
         });
 
         const savedClient = await client.save();
+
         res.status(201).json(savedClient);
+
     } catch (error) {
         if (error.code === 11000) {
             return res.status(409).json({
@@ -54,4 +56,5 @@ app.post("/api/clients", async (req, res) => {
         res.status(500).json({ error: "Internal server error" });
     }
 });
+
 

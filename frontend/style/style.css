@@ -35,7 +35,7 @@
   /* رسائل النجاح (201) */
   --error: #b91c1c;
   /* رسائل الخطأ (409 / 400) */
-  --master-radius: 10px;
+  --master-radius: 5px;
   --master-transition: 0.4s;
 }
 

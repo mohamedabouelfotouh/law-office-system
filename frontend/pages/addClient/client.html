@@ -4,11 +4,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="../../style/style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
     crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
     rel="stylesheet">
+  <!-- css master -->
+  <link rel="stylesheet" href="../../style/style.css">
+
   <link rel="stylesheet" href="style.css">
   <title>Add Client</title>
 </head>
@@ -36,6 +38,7 @@
         <ul>
           <li><a href="../../index.html">HOME</a></li>
           <li><a href="client.html">Add Client</a></li>
+          <li><a href="../viewClient/index.html">View client</a></li>
         </ul>
       </div>
 
@@ -69,6 +72,9 @@
 
           <div class="save-container">
             <button type="submit" id="submitBtn">Save client</button>
+          </div>
+
+          <div class="mongoError"><i class="fa-solid fa-triangle-exclamation" style="color: rgb(255, 212, 59);"></i>
           </div>
         </form>
       </div>
