@@ -58,3 +58,13 @@ app.post("/api/clients", async (req, res) => {
 });
 
 
+app.get('/api/viewClient', async (req, res) => {
+    try {
+        const client = await Client.find().sort({ createdAt: -1 });
+        res.status(200).json(client)
+    }
+    catch (error) {
+        console.error("Error fetching clients:", error);
+        res.status(500).json({ error: "Internal server error" });
+    }
+})

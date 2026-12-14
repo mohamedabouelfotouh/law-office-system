@@ -146,6 +146,20 @@ const submitBtn = document.getElementById("submitBtn").addEventListener('click',
 
         const data = await req.json();
 
+        if (req.status === 201) {
+            const form = document.getElementById('clientForm');
+            form?.reset();
+
+            mongoError.classList.add('viwe');
+            mongoError.innerHTML = `
+            <i class="fa-solid fa-check" style="color: rgb(99, 230, 190);"></i>
+             Save.
+            `   ;
+
+            return;
+        }
+
+
         if (!req.ok) {
             if (req.status === 409) {
                 mongoError.classList.add('viwe')
@@ -154,6 +168,8 @@ const submitBtn = document.getElementById("submitBtn").addEventListener('click',
                     <i class="fa-solid fa-triangle-exclamation" style="color: rgb(255, 212, 59);"></i> 
                     The client has registered before.
                 `
+
+
                 return;
             }
             throw new Error(data.error || data.message || `Request failed with status ${req.status}`);
