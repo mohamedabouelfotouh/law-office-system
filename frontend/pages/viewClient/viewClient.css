@@ -20,21 +20,26 @@
 
         .cords {
             padding: 10px 5px;
-            max-height: 220px;
+            max-height: 290px;
             background-color: var(--bg-main);
             border-radius: var(--master-radius);
+            overflow: hidden;
 
             >div {
-                h3 {
+                text-align: center;
+
+                p {
                     display: inline-block;
                     color: var(--accent);
-
+                    font-weight: bold;
                 }
 
                 span {
                     font-weight: bold;
-                    margin: 0 10px;
+                    margin: 2px 0;
                     color: var(--primary);
+                    font-size: 16px;
+                    display: block;
                 }
 
                 margin-bottom: 10px;
@@ -57,7 +62,7 @@
                     background-color: var(--accent);
                     border-radius: var(--master-radius);
                     cursor: pointer;
-                    margin-left: -10px;
+                    margin: 0 2px 10px;
 
                     @media (max-width: 768px) {
                         margin-top: 13px;
