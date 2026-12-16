@@ -1,10 +1,8 @@
 .master {
     .cont {
-        display: flex;
-        justify-content: center;
-        padding: 50px 10px;
 
         form {
+            margin: 60px auto;
             position: relative;
             width: 90%;
             max-width: 750px;

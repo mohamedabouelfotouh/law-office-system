@@ -1,7 +1,13 @@
 function renderClients(clients) {
     const cont = document.querySelector('.cont');
     if (!cont) return;
-    cont.innerHTML = "";
+
+    // هنا كل عناصر الصفحة اتحلوت الي array
+    [...cont.children].forEach((child) => {
+        if (child.tagName !== "H2") {
+            child.remove()
+        }
+    })
 
     const hiddenKeys = ["_id", "createdAt", "updatedAt", "__v"]
 

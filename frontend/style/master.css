@@ -151,11 +151,32 @@
     }
 
     .cont {
+      padding: 10px;
       flex: 1;
       background-color: var(--primary);
       min-width: 0;
       /* color: var(--text-main); */
       box-shadow: 1px 1px 1px 0.5px var(--text-muted);
+
+      h2 {
+        color: white;
+        font-size: 22px;
+        letter-spacing: 2px;
+        position: relative;
+        width: fit-content;
+        height: fit-content;
+
+        &::after {
+          content: ' ';
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          height: 2px;
+          width: calc(100% + 35px);
+          background: linear-gradient(135deg, #ffffff 0%, #699fe6 55%, #fd5959 100%);
+
+        }
+      }
     }
   }
 

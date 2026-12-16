@@ -12,18 +12,35 @@
 }
 
 .master {
+
     .cont {
+
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
         gap: 15px;
-        padding: 15PX;
+        position: relative !important;
+        padding-top: 70px !important;
+
+        h2 {
+            position: absolute !important;
+            top: 10px;
+            left: 10px;
+        }
 
         .cords {
             padding: 10px 5px;
-            max-height: 290px;
+            max-height: 300px;
             background-color: var(--bg-main);
             border-radius: var(--master-radius);
             overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 6px 20px rgba(255, 255, 255, 0.35);
+
+            &:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 0 24px rgba(255, 0, 0, 0.25),
+                    0 0 0 1px rgba(255, 35, 35, 0.35);
+            }
 
             >div {
                 text-align: center;
@@ -53,9 +70,10 @@
             .controls {
                 width: 100%;
                 text-align: right;
+                padding-top: 10px;
 
                 >span {
-                    margin-top: 5px;
+                    /* margin-top: 8px; */
                     display: inline-block;
                     padding: 1px 10px;
                     color: var(--bg-main);
