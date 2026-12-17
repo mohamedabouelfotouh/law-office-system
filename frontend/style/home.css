@@ -37,12 +37,26 @@
                     margin-bottom: 10px;
                     color: #FFF;
                 }
+
+                @media (max-width: 768px) {
+                    width: 100%;
+                    padding: 15px;
+
+                    h1 {
+                        font-size: 18px;
+                    }
+
+                    p {
+                        font-size: 12px;
+                    }
+                }
             }
 
             .main {
                 width: 100%;
                 height: 650PX;
-                display: flex;
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
                 gap: 12px;
                 border-radius: 10px;
                 padding: 10px;
@@ -50,6 +64,12 @@
                 background-size: cover;
                 background-position: center;
 
+                >div {
+                    padding: 10px;
+                    border-radius: 6px;
+                    color: #FFF;
+                    border: 1px solid #ffffff11;
+                }
             }
         }
     }
