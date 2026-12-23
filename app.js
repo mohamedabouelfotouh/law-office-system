@@ -68,3 +68,28 @@ app.get('/api/viewClient', async (req, res) => {
         res.status(500).json({ error: "Internal server error" });
     }
 })
+
+
+
+// use the delete client with mongo
+app.delete('/api/clients/:id', async (req, res) => {
+    const deleted = await Client.findByIdAndDelete(req.params.id);
+
+    res.json({
+        "client": "deleted"
+    })
+})
+
+app.patch(`/api/clients/:id`, async (req, res) => {
+    try {
+        const { name, phone, address, nationalId } = req.body;
+
+        const update = await Client.findByIdAndUpdate(
+            req.params._id,
+            { name, phone, address, nationalId } 
+    }
+    catch {
+
+    }
+
+})
