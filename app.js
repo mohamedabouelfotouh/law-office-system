@@ -82,14 +82,23 @@ app.delete('/api/clients/:id', async (req, res) => {
 
 app.patch(`/api/clients/:id`, async (req, res) => {
     try {
-        const { name, phone, address, nationalId } = req.body;
+        const { name, phone, address, nationalId } = req.body ?? {};
 
         const update = await Client.findByIdAndUpdate(
-            req.params._id,
-            { name, phone, address, nationalId } 
-    }
-    catch {
+            req.params.id,
+            { name, phone, address, nationalId },
+            { returnDocument: "after", runValidators: true }
+        )
 
+
+        if (!update) {
+            res.status(404).json({ error: "Client not found" })
+        }
+
+        res.status(200).json(update);
+    }
+    catch (error) {
+        res.status(500).json({ error: "Internal server error" })
     }
 
 })
