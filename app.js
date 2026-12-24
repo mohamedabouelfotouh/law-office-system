@@ -73,32 +73,38 @@ app.get('/api/viewClient', async (req, res) => {
 
 // use the delete client with mongo
 app.delete('/api/clients/:id', async (req, res) => {
-    const deleted = await Client.findByIdAndDelete(req.params.id);
-
-    res.json({
-        "client": "deleted"
-    })
-})
-
-app.patch(`/api/clients/:id`, async (req, res) => {
     try {
-        const { name, phone, address, nationalId } = req.body ?? {};
+        const deleted = await Client.findByIdAndDelete(req.params.id);
 
-        const update = await Client.findByIdAndUpdate(
-            req.params.id,
-            { name, phone, address, nationalId },
-            { returnDocument: "after", runValidators: true }
-        )
+        if (!deleted) return res.status(404).json({ error: "Client not found" });
 
-
-        if (!update) {
-            res.status(404).json({ error: "Client not found" })
-        }
-
-        res.status(200).json(update);
+        return res.status(200).json({ "client": "deleted" })
     }
     catch (error) {
-        res.status(500).json({ error: "Internal server error" })
-    }
 
+    }
 })
+
+app.patch("/api/clients/:id", async (req, res) => {
+    try {
+        const allowed = ["name", "phone", "address", "nationalId"];
+        const updates = {};
+        for (const key of allowed) {
+            if (req.body?.[key] !== undefined) updates[key] = req.body[key];
+        }
+
+        const updated = await Client.findByIdAndUpdate(
+            req.params.id,
+            { $set: updates },
+            { returnDocument: "after", runValidators: true }
+        );
+
+        if (!updated) return res.status(404).json({ error: "Client not found" });
+        return res.status(200).json(updated);
+    } catch (error) {
+        if (error.name === "CastError") return res.status(400).json({ error: "Invalid client ID" });
+        if (error.code === 11000) return res.status(409).json({ error: "nationalId already exists" });
+        if (error.name === "ValidationError") return res.status(400).json({ error: error.message });
+        return res.status(500).json({ error: "Internal server error" });
+    }
+});

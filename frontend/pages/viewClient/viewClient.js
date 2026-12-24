@@ -1,4 +1,13 @@
 let allClients = [];
+let editModal = document.getElementById('editModal');
+let cancelEditBtn = document.getElementById('cancelEditBtn')
+let closeEditModal = document.getElementById('closeEditModal')
+
+
+// closed the form edit
+cancelEditBtn.addEventListener('click', () => editModal.setAttribute("hidden", ""))
+// closed the form edit
+closeEditModal.addEventListener('click', () => editModal.setAttribute("hidden", ""))
 
 async function viewClient() {
     try {
@@ -107,6 +116,8 @@ function renderClients(clients) {
                 edit.textContent = "edit";
                 control.appendChild(edit);
 
+                //  used the open the form edit 
+                edit.addEventListener('click', (e) => editModal.removeAttribute("hidden"))
             }
 
         }

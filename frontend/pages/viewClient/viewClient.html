@@ -59,6 +59,48 @@
         </footer>
     </div>
 
+    <!-- the form use edit the data client -->
+    <div id="editModal" class="modal-backdrop">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+            <div class="modal-header">
+                <h3 id="editModalTitle">تعديل بيانات العميل</h3>
+                <button type="button" id="closeEditModal" class="modal-close" aria-label="إغلاق">&times;</button>
+            </div>
+
+            <form id="editClientForm" class="modal-form">
+                <input type="hidden" id="editClientId" name="id" />
+
+                <label>
+                    name
+                    <input type="text" id="editName" name="name"  minlength="2" />
+                </label>
+
+                <label>
+                    phone
+                    <input type="text" id="editPhone" name="phone"  minlength="10" maxlength="15" />
+                </label>
+
+                <label>
+                    address
+                    <input type="text" id="editAddress" name="address" />
+                </label>
+
+                <label>
+                    nationalId
+                    <input type="text" id="editNationalId" name="nationalId" required minlength="14" maxlength="14" />
+                </label>
+
+                <p id="editErrorMsg" class="modal-error" hidden></p>
+
+                <div class="modal-actions">
+                    <button type="button" id="cancelEditBtn" class="btn-secondary">إلغاء</button>
+                    <button type="submit" id="saveEditBtn" class="btn-primary">حفظ التعديلات</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- End edit form -->
     <script src="../../js/main.js"></script>
     <script src="./viewClient.js"></script>
 </body>
